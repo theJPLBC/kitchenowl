@@ -15,6 +15,8 @@ if TYPE_CHECKING:
         ExpenseCategory,
         User,
         File,
+        InventoryStorage,
+        InventoryItem,
     )
     from app.helpers.db_model_base import DbModelBase
 
@@ -33,6 +35,15 @@ class Household(Model):
     )
     expenses_feature: Mapped[bool] = db.Column(
         db.Boolean(), nullable=False, default=True
+    )
+    inventory_feature: Mapped[bool] = db.Column(
+        db.Boolean(), nullable=False, default=True
+    )
+    inventory_detailed_quantities: Mapped[bool] = db.Column(
+        db.Boolean(), nullable=False, default=False
+    )
+    inventory_auto_add: Mapped[bool] = db.Column(
+        db.Boolean(), nullable=False, default=False
     )
     description: Mapped[str | None] = db.Column(db.String())
     link: Mapped[str | None] = db.Column(db.String(255))
@@ -93,6 +104,22 @@ class Household(Model):
         Mapped[List["ExpenseCategory"]],
         db.relationship(
             "ExpenseCategory",
+            back_populates="household",
+            cascade="all, delete-orphan",
+        ),
+    )
+    inventory_storages: Mapped[List["InventoryStorage"]] = cast(
+        Mapped[List["InventoryStorage"]],
+        db.relationship(
+            "InventoryStorage",
+            back_populates="household",
+            cascade="all, delete-orphan",
+        ),
+    )
+    inventory_items: Mapped[List["InventoryItem"]] = cast(
+        Mapped[List["InventoryItem"]],
+        db.relationship(
+            "InventoryItem",
             back_populates="household",
             cascade="all, delete-orphan",
         ),

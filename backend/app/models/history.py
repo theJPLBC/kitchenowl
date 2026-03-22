@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 class Status(enum.Enum):
     ADDED = 1
     DROPPED = -1
+    INVENTORIED = 2
 
 
 class History(Model):

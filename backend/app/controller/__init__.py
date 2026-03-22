@@ -12,6 +12,7 @@ from .tag import *
 from .upload import *
 from .household import *
 from .category import *
+from .inventory import *
 from .health_controller import health
 from .analytics import *
 from .report import *
