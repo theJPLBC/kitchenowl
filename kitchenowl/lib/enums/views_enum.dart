@@ -14,30 +14,45 @@ enum ViewsEnum {
   recipes,
   planner,
   balances,
+  inventory,
   more;
 
   String toLocalizedString(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
 
-    return [
-      loc.shoppingList,
-      loc.recipes,
-      loc.mealPlanner,
-      loc.balances,
-      loc.more,
-    ][index];
+    switch (this) {
+      case ViewsEnum.items:
+        return loc.shoppingList;
+      case ViewsEnum.recipes:
+        return loc.recipes;
+      case ViewsEnum.planner:
+        return loc.mealPlanner;
+      case ViewsEnum.balances:
+        return loc.balances;
+      case ViewsEnum.inventory:
+        return 'Inventory';
+      case ViewsEnum.more:
+        return loc.more;
+    }
   }
 
   String toLocalizedShortString(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
 
-    return [
-      loc.list,
-      loc.recipes,
-      loc.planner,
-      loc.balances,
-      loc.more,
-    ][index];
+    switch (this) {
+      case ViewsEnum.items:
+        return loc.list;
+      case ViewsEnum.recipes:
+        return loc.recipes;
+      case ViewsEnum.planner:
+        return loc.planner;
+      case ViewsEnum.balances:
+        return loc.balances;
+      case ViewsEnum.inventory:
+        return 'Inventory';
+      case ViewsEnum.more:
+        return loc.more;
+    }
   }
 
   Widget? toIconWidget(BuildContext context) {
@@ -56,33 +71,48 @@ enum ViewsEnum {
   }
 
   IconData toIcon(BuildContext context) {
-    return [
-      Icons.shopping_bag_outlined,
-      Icons.receipt_outlined,
-      Icons.calendar_today_outlined,
-      Icons.account_balance_outlined,
-      App.isOffline ? Icons.cloud_off_rounded : Icons.house_rounded,
-    ][index];
+    switch (this) {
+      case ViewsEnum.items:
+        return Icons.shopping_bag_outlined;
+      case ViewsEnum.recipes:
+        return Icons.receipt_outlined;
+      case ViewsEnum.planner:
+        return Icons.calendar_today_outlined;
+      case ViewsEnum.balances:
+        return Icons.account_balance_outlined;
+      case ViewsEnum.inventory:
+        return Icons.inventory_2_outlined;
+      case ViewsEnum.more:
+        return App.isOffline ? Icons.cloud_off_rounded : Icons.house_rounded;
+    }
   }
 
   IconData toSelectedIcon(BuildContext context) {
-    return [
-      Icons.shopping_bag_rounded,
-      Icons.receipt_rounded,
-      Icons.calendar_today_rounded,
-      Icons.account_balance_rounded,
-      App.isOffline ? Icons.cloud_off_rounded : Icons.house_rounded,
-    ][index];
+    switch (this) {
+      case ViewsEnum.items:
+        return Icons.shopping_bag_rounded;
+      case ViewsEnum.recipes:
+        return Icons.receipt_rounded;
+      case ViewsEnum.planner:
+        return Icons.calendar_today_rounded;
+      case ViewsEnum.balances:
+        return Icons.account_balance_rounded;
+      case ViewsEnum.inventory:
+        return Icons.inventory_2_rounded;
+      case ViewsEnum.more:
+        return App.isOffline ? Icons.cloud_off_rounded : Icons.house_rounded;
+    }
   }
 
   bool isOptional() {
-    return const [
-      false,
-      false,
-      true,
-      true,
-      false,
-    ][index];
+    switch (this) {
+      case ViewsEnum.planner:
+      case ViewsEnum.balances:
+      case ViewsEnum.inventory:
+        return true;
+      default:
+        return false;
+    }
   }
 
   Widget? floatingActionButton(BuildContext context) {
@@ -103,6 +133,8 @@ enum ViewsEnum {
         return App.settings.shoppingListTapToRemove
             ? null
             : const ShoppingListConfirmRememoveFab();
+      case ViewsEnum.inventory:
+        return null;
       default:
         return null;
     }
@@ -114,6 +146,9 @@ enum ViewsEnum {
     }
     if (this == ViewsEnum.balances) {
       return household.featureExpenses ?? true;
+    }
+    if (this == ViewsEnum.inventory) {
+      return household.featureInventory ?? true;
     }
 
     return true;
@@ -137,6 +172,8 @@ enum ViewsEnum {
         return ViewsEnum.planner;
       case 'balances':
         return ViewsEnum.balances;
+      case 'inventory':
+        return ViewsEnum.inventory;
       case 'profile':
       case 'more':
         return ViewsEnum.more;

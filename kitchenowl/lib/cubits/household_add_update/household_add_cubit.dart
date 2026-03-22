@@ -40,6 +40,9 @@ class HouseholdAddCubit extends HouseholdAddUpdateCubit<HouseholdAddState> {
     if (view == ViewsEnum.balances) {
       emit(state.copyWith(featureExpenses: value));
     }
+    if (view == ViewsEnum.inventory) {
+      emit(state.copyWith(featureInventory: value));
+    }
   }
 
   @override
@@ -86,6 +89,7 @@ class HouseholdAddCubit extends HouseholdAddUpdateCubit<HouseholdAddState> {
       language: _state.language,
       featurePlanner: _state.featurePlanner,
       featureExpenses: _state.featureExpenses,
+      featureInventory: _state.featureInventory,
       viewOrdering: _state.viewOrdering,
       member: _state.members,
     ));
@@ -109,6 +113,7 @@ class HouseholdAddState extends HouseholdAddUpdateState {
     super.language,
     super.featurePlanner = true,
     super.featureExpenses = true,
+    super.featureInventory = true,
     super.viewOrdering = ViewsEnum.values,
     super.supportedLanguages,
     this.members = const [],
@@ -120,6 +125,7 @@ class HouseholdAddState extends HouseholdAddUpdateState {
     Nullable<String>? language,
     bool? featurePlanner,
     bool? featureExpenses,
+    bool? featureInventory,
     List<ViewsEnum>? viewOrdering,
     Map<String, String>? supportedLanguages,
     List<Member>? members,
@@ -130,6 +136,7 @@ class HouseholdAddState extends HouseholdAddUpdateState {
         language: (language ?? Nullable(this.language)).value,
         featurePlanner: featurePlanner ?? this.featurePlanner,
         featureExpenses: featureExpenses ?? this.featureExpenses,
+        featureInventory: featureInventory ?? this.featureInventory,
         viewOrdering: viewOrdering ?? this.viewOrdering,
         supportedLanguages: supportedLanguages ?? this.supportedLanguages,
         members: members ?? this.members,
