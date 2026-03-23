@@ -160,7 +160,7 @@ class _InventoryPageState extends State<InventoryPage> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          'Tap + to add items',
+                          'Tap the + button to add items',
                           style: TextStyle(color: Colors.grey),
                         ),
                       ],

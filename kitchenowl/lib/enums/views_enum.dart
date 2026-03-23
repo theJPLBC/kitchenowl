@@ -7,6 +7,7 @@ import 'package:kitchenowl/kitchenowl.dart';
 import 'package:kitchenowl/models/household.dart';
 import 'package:kitchenowl/widgets/expense_create_fab.dart';
 import 'package:kitchenowl/widgets/recipe_create_fab.dart';
+import 'package:kitchenowl/widgets/inventory_add_fab.dart';
 import 'package:kitchenowl/widgets/shoppinglist_confirm_remove_fab.dart';
 
 enum ViewsEnum {
@@ -134,7 +135,11 @@ enum ViewsEnum {
             ? null
             : const ShoppingListConfirmRememoveFab();
       case ViewsEnum.inventory:
-        return null;
+        return !BlocProvider.of<AuthCubit>(context, listen: true)
+                .state
+                .isOffline
+            ? const InventoryAddFab()
+            : null;
       default:
         return null;
     }
