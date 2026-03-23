@@ -53,6 +53,12 @@ def addHousehold(args):
         household.planner_feature = args["planner_feature"]
     if "expenses_feature" in args:
         household.expenses_feature = args["expenses_feature"]
+    if "inventory_feature" in args:
+        household.inventory_feature = args["inventory_feature"]
+    if "inventory_detailed_quantities" in args:
+        household.inventory_detailed_quantities = args["inventory_detailed_quantities"]
+    if "inventory_auto_add" in args:
+        household.inventory_auto_add = args["inventory_auto_add"]
     if "view_ordering" in args:
         household.view_ordering = args["view_ordering"]
     if "link" in args:
@@ -111,6 +117,12 @@ def updateHousehold(args, household_id):
         household.planner_feature = args["planner_feature"]
     if "expenses_feature" in args:
         household.expenses_feature = args["expenses_feature"]
+    if "inventory_feature" in args:
+        household.inventory_feature = args["inventory_feature"]
+    if "inventory_detailed_quantities" in args:
+        household.inventory_detailed_quantities = args["inventory_detailed_quantities"]
+    if "inventory_auto_add" in args:
+        household.inventory_auto_add = args["inventory_auto_add"]
     if "view_ordering" in args:
         household.view_ordering = args["view_ordering"]
     if "link" in args:

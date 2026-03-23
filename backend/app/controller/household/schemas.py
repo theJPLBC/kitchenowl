@@ -12,6 +12,9 @@ class AddHousehold(Schema):
     language = fields.String()
     planner_feature = fields.Boolean()
     expenses_feature = fields.Boolean()
+    inventory_feature = fields.Boolean()
+    inventory_detailed_quantities = fields.Boolean()
+    inventory_auto_add = fields.Boolean()
     view_ordering = fields.List(fields.String)
     member = fields.List(fields.Integer)
 
@@ -27,6 +30,9 @@ class UpdateHousehold(Schema):
     language = fields.String()
     planner_feature = fields.Boolean()
     expenses_feature = fields.Boolean()
+    inventory_feature = fields.Boolean()
+    inventory_detailed_quantities = fields.Boolean()
+    inventory_auto_add = fields.Boolean()
     view_ordering = fields.List(fields.String)
 
 

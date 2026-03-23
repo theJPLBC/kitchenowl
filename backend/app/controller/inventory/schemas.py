@@ -1,4 +1,4 @@
-from marshmallow import fields, Schema, EXCLUDE
+from marshmallow import fields, Schema, EXCLUDE, validate
 
 
 class CreateStorage(Schema):
@@ -46,7 +46,11 @@ class UpdateInventoryItem(Schema):
 
 
 class DecrementInventoryItem(Schema):
-    amount = fields.Float(required=True, validate=lambda a: a > 0)
+    amount = fields.Float(
+        required=True,
+        validate=validate.Range(min=0, min_inclusive=False,
+                                error="Amount must be greater than 0"),
+    )
 
 
 class GetExpiring(Schema):
